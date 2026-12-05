@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 game-pick-scout contributors
+Copyright (c) 2026 Cheolhyeon Kim
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-This license covers the source code, the fallback 2D illustrations in
-playstyle/avatars.py and the 3D models in tools/render3d/ only. The character
-images in static/characters/ were made from a character sheet generated with OpenAI ChatGPT and
-are not covered by this license; see THIRD_PARTY_NOTICES.md. It does not cover Steam Data, game names, or the
-third-party datasets listed in THIRD_PARTY_NOTICES.md.
