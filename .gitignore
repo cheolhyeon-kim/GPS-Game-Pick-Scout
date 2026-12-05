@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+# Datasets (raw and processed) are not committed: build them with scripts/download_dataset.py -> prepare_ucsd.py
+data/raw/
+data/processed/
+data/demo_processed/
+feedback/
+scratch/
+tools/render3d/node_modules/
+tools/render3d/out/
+
+# Extension demo build (python extensions/demo_update.py) is generated locally, not shipped
+artifacts_demo/
+
+# local Python environments and OS files
+.venv/
+venv/
+.DS_Store
+Thumbs.db

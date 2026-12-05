@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<script type="importmap">{"imports": {"three": "./node_modules/three/build/three.module.js"}}</script>
+<body style="margin:0;background:transparent">
+<script type="module">
+import * as THREE from "three";
+import { buildCharacter } from "./chars.js";
+
+const W = 640, H = 760;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+window.renderOne = (key, tier, color) => {
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb9a48a, 1.4));
+  const key1 = new THREE.DirectionalLight(0xffffff, 2.4);
+  key1.position.set(3, 6, 5); key1.castShadow = true;
+  key1.shadow.mapSize.set(2048, 2048); key1.shadow.radius = 6;
+  Object.assign(key1.shadow.camera, { left: -4, right: 4, top: 5, bottom: -2, near: 0.5, far: 20 });
+  key1.shadow.bias = -0.0005;
+  scene.add(key1);
+  const rim = new THREE.DirectionalLight(0xcfe3ff, 1.4); rim.position.set(-4, 4, -5); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xffe6cc, 0.6); fill.position.set(-5, 2, 4); scene.add(fill);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+  const ch = buildCharacter(key, tier, color);
+  ch.rotation.y = -0.32;
+  scene.add(ch);
+
+  const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100);
+  cam.position.set(0, 3.0, 10.2);
+  cam.lookAt(0, 1.8, 0);
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+window.ready = true;
+</script>

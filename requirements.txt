@@ -1,0 +1,9 @@
+# needed to run the app (Streamlit Community Cloud)
+streamlit>=1.60
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+pyarrow>=14
+requests>=2.31
+# needed only by the training/collection scripts (the app computes fold-in itself with numpy)
+implicit>=0.7.2

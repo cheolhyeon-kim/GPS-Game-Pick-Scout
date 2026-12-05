@@ -1,0 +1,75 @@
+{
+ "models": {
+  "play": {
+   "name": "ease",
+   "params": {
+    "lam": 300.0,
+    "input_mode": "binary"
+   },
+   "beta": 0.0,
+   "label": "Play-based"
+  },
+  "review": {
+   "name": "als",
+   "params": {
+    "factors": 128,
+    "reg": 100.0,
+    "alpha": 5.0
+   },
+   "beta": 0.0,
+   "label": "Review-based"
+  }
+ },
+ "default_model": "play",
+ "snapshot": 1474156800,
+ "snapshot_date": "2016-09-18",
+ "n_reviews": 58227,
+ "n_train_users": 10025,
+ "n_items": 874,
+ "recent_days": 30,
+ "persona_baseline": {
+  "charger": 0.49392,
+  "explorer": 0.11315,
+  "adventurer": 0.11003,
+  "strategist": 0.08278,
+  "builder": 0.10283,
+  "chiller": 0.03839,
+  "racer": 0.01812,
+  "guildmaster": 0.04079
+ },
+ "persona_baseline_source": "libraries",
+ "tier_hours": {
+  "charger": [
+   330.0,
+   1300.0
+  ],
+  "explorer": [
+   230.0,
+   620.0
+  ],
+  "adventurer": [
+   110.0,
+   300.0
+  ],
+  "strategist": [
+   210.0,
+   700.0
+  ],
+  "builder": [
+   130.0,
+   610.0
+  ],
+  "chiller": [
+   27.0,
+   120.0
+  ],
+  "racer": [
+   31.0,
+   160.0
+  ],
+  "guildmaster": [
+   41.0,
+   200.0
+  ]
+ }
+}

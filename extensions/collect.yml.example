@@ -1,0 +1,46 @@
+# Example for the extension (API version). To use it, copy to .github/workflows/collect.yml.
+# Collects new reviews daily, retrains the model and commits the changed artifacts.
+# Streamlit Community Cloud restarts the app automatically when main changes.
+name: collect-and-train
+
+# Steam API collection is not used right now. No schedule: it can only be run by hand when needed.
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+                description: "max pages per game (30-50 recommended for the first run)"
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-and-train
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collect new reviews
+        env:
+          STEAM_HASH_SALT: ${{ secrets.STEAM_HASH_SALT }}  # salt for hashing author IDs (add any random string to the repository secrets)
+        run: python extensions/collect_reviews.py --max-pages "${{ inputs.max_pages || '3' }}"
+      - name: Retrain
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: python scripts/train.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed artifacts
+          git diff --cached --quiet || git commit -m "data: collect reviews and retrain $(date -u +%F)"
+          git push

@@ -1,0 +1,6 @@
+{
+  "name": "persona-render3d",
+  "private": true,
+  "description": "Play-style character 3D models (three.js) -> PNG rendering",
+  "dependencies": { "three": "0.170.0" }
+}
