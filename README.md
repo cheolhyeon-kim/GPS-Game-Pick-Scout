@@ -125,9 +125,10 @@ Python 3.10 or newer (3.12 recommended).
 ```bash
 git clone https://github.com/cheolhyeon-kim/GPS-Game-Pick-Scout.git
 cd GPS-Game-Pick-Scout
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
+On Windows, if `python` is not found, use `py` instead.
 
 Your browser opens the app. On the left, choose **Fill with an example profile → ✨ Create my character**.
 
@@ -197,7 +198,7 @@ pip install -r requirements-dev.txt
 set STEAM_HASH_SALT=any-random-string                 # Windows cmd (export ... on macOS/Linux)
 python extensions/collect_reviews.py --max-pages 30   # collect new reviews -> data/processed/
 python scripts/train.py                               # retrain -> artifacts/
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Keep the collected data private (`data/processed/` is git-ignored). After retraining, newer games show up in the picks — as in
