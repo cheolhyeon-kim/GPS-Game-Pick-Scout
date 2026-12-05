@@ -1,8 +1,10 @@
-# 🧭 GPS: Game Pick Scout
+# GPS: Game Pick Scout
 
 **Turn your play history into a character, and let it scout your next game.**
 
-**License:** MIT · **Python:** 3.10+ · **Built with:** Streamlit
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Built with Streamlit](https://img.shields.io/badge/Built%20with-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 
 > **"What should I play next?"** — scrolling the store for an hour and still not buying anything.<br>
 > Tell GPS what you have played. It works out **your play-style character**,
@@ -16,15 +18,16 @@
   <b>Add your games → ✨ Create my character → "Your character is…" → picks made for you</b>
 </p>
 
-**Contents** ·
-[Features](#features) ·
-[Quick start](#quick-start) ·
-[Connect Steam](#connect-steam-yourself) ·
-[Privacy](#privacy) ·
-[How it works](#how-it-works) ·
-[Project structure](#project-structure) ·
-[References](#references) ·
-[License](#license)
+**Contents**
+
+- [Features](#features)
+- [Quick start](#quick-start)
+- [Connect Steam](#connect-steam-yourself)
+- [Privacy](#privacy)
+- [How it works](#how-it-works)
+- [Project structure](#project-structure)
+- [References](#references)
+- [License](#license)
 
 ---
 
@@ -116,8 +119,8 @@ Keep several profiles side by side — yours, a friend's, "me lately" — and co
 Python 3.10 or newer (3.12 recommended).
 
 ```bash
-git clone https://github.com/<your-account>/game-pick-scout.git
-cd game-pick-scout
+git clone https://github.com/cheolhyeon-kim/GPS-Game-Pick-Scout.git
+cd GPS-Game-Pick-Scout
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -252,7 +255,7 @@ Both recommenders share the same 874 candidate games (games with at least five p
 | New user | one product of the input vector and the weight matrix | fold-in: solve the user vector in closed form with item vectors fixed |
 
 **Reasons.** Each score is split into contributions from the user's games; the largest one becomes the line
-"You put N hours into X?". For ALS the contribution of game *j* is c_j · (y_jᵀ A⁻¹ y_t) — an exact
+"You put N hours into X?". For ALS the contribution of game *j* is c_j (y_jᵀ A⁻¹ y_t) — an exact
 decomposition of the score, which avoids citing a game played for five minutes just because it is similar.
 
 ### Results
@@ -339,7 +342,7 @@ so download the log right after a user test.
 app.py                      Streamlit app (the whole UI in one file)
 playstyle/
   config.py                 paths, model settings, characters and classes  ← change values here
-  model.py                  EASE · ALS (fold-in) · ItemKNN · popularity
+  model.py                  EASE, ALS (fold-in), ItemKNN, popularity
   engine.py                 recommendations + filters + reasons + character (the app's single entry point)
   persona.py                character and class rules
   avatars.py                character images (animated WebP, 2D SVG fallback)
@@ -349,7 +352,7 @@ playstyle/
   examples.py               hand-written example profiles (made-up gamers)
 static/characters/          24 characters × (still PNG, idle WebP, gesture WebP)
 artifacts/                  trained models, game table, example profiles  ← what the app reads
-scripts/                    download · prepare · train · compare models
+scripts/                    download, prepare, train, compare models
 extensions/                 Steam review collection, ALS re-tuning, workflow example
 tools/cut_sheet.py          character sheet -> 24 animated characters
 tools/render3d/             earlier 3D characters (three.js, reference only)
@@ -387,7 +390,7 @@ Custom profiles work right away; Steam profiles work with each user's own key.
 | Dataset | Provider | Terms | Link |
 |---|---|---|---|
 | Steam Video Game and Bundle Data (reviews, libraries, game metadata) | McAuley Lab, UC San Diego | No explicit license; citation of the papers below requested | [dataset page](https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data) |
-| Steam Store Games (Clean dataset) (genres) | Nik Davis | CC BY 4.0 | [Kaggle](https://www.kaggle.com/datasets/nikdavis/steam-store-games) · [license](https://creativecommons.org/licenses/by/4.0/) |
+| Steam Store Games (Clean dataset) (genres) | Nik Davis | CC BY 4.0 | [Kaggle](https://www.kaggle.com/datasets/nikdavis/steam-store-games), [license](https://creativecommons.org/licenses/by/4.0/) |
 
 Download mirrors used by `scripts/download_dataset.py` (identical files, pinned commits):
 [Kipros21/PI01-MLOPS-STEAMGAMES](https://github.com/Kipros21/PI01-MLOPS-STEAMGAMES) and
@@ -477,7 +480,7 @@ No source code from other projects was copied into this repository.
 
 ## License
 
-The source code is released under the **[MIT License](LICENSE)**.
+The source code is released under the **[MIT License](LICENSE)**, Copyright (c) 2026 Cheolhyeon Kim.
 
 The character images in `static/characters/` (and the screenshots and GIFs that show them) are AI-generated and
 **not covered by the MIT license**; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
