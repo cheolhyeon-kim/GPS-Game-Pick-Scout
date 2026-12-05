@@ -97,6 +97,10 @@ Each recommendation comes with a line from your character, grounded in **your ow
 - **Review highlights**: what reviewers praised most — story, co-op, value for money and more.
 - **Filters**: hide owned games, genres, only games rated well recently, number of picks.
 
+Switch **Recommend by** in the sidebar and the picks are recalculated instantly:
+
+<p align="center"><img src="docs/demo_models.gif" alt="Switching between play-based and review-based picks" width="760"></p>
+
 ### 5. Tell us what you think
 
 👍 a pick you like, 👎 one you don't. At the bottom, rate the list, tell us whether the character fits you,
