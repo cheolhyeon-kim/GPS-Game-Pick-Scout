@@ -131,8 +131,10 @@ streamlit run app.py
 
 Your browser opens the app. On the left, choose **Fill with an example profile → ✨ Create my character**.
 
-**No dataset is needed to run the app.** The repository does not include the datasets, but it ships the trained
-models in `artifacts/`, which is all the app reads. Download the data only if you want to retrain:
+**No dataset is needed to run the app.** The repository does not include the datasets. Instead, `artifacts/` holds a
+**sample build** of the trained models so you can try the app right away. It contains only aggregated numbers
+(model weights, genre shares, class thresholds) and public game information: no reviews, no user IDs and no user records.
+For your own use, download the data and retrain, or collect fresh reviews (see [Connect Steam yourself](#connect-steam-yourself)):
 
 ```bash
 pip install -r requirements-dev.txt
@@ -355,7 +357,7 @@ playstyle/
   feedback.py               feedback log
   examples.py               hand-written example profiles (made-up gamers)
 static/characters/          24 characters × (still PNG, idle WebP, gesture WebP)
-artifacts/                  trained models, game table, example profiles  ← what the app reads
+artifacts/                  sample build: trained models, game table, example profiles  ← what the app reads
 scripts/                    download, prepare, train, compare models
 extensions/                 Steam review collection, ALS re-tuning, workflow example
 tools/cut_sheet.py          character sheet -> 24 animated characters
