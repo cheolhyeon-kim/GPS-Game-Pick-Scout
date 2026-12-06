@@ -219,6 +219,8 @@ this recording, made with simulated data:
 
 ## How it works
 
+<p align="center"><img src="docs/pipeline.png" alt="How GPS works: it learns from other players once, then picks games for you instantly" width="900"></p>
+
 ### Architecture
 
 ```
